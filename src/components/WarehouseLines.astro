@@ -1,0 +1,29 @@
+---
+// Faint warehouse-floor lines with a few gold lights travelling along them.
+// Place inside a section with `relative isolate overflow-hidden`. CSS only; still when the
+// visitor prefers reduced motion.
+const ends = [-900, -500, -150, 150, 420, 720, 1020, 1290, 1590, 1940, 2340];
+const lines = ends.map((x, i) => `M${470 + i * 50} 0L${x} 600`);
+const lights = [1, 4, 6, 9];
+---
+<svg class="warehouse-lines" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+  {lines.map((d) => <path d={d} class="rail" />)}
+  {[60, 150, 270, 420].map((y) => <path d={`M0 ${y}H1440`} class="rail" />)}
+  {lights.map((n, i) => <path d={lines[n]} class="light" pathLength="100" style={`animation-delay:${-i * 2.3}s`} />)}
+</svg>
+
+<style>
+  .warehouse-lines {
+    position: absolute; inset: auto 0 0; width: 100%; height: 75%; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 70%);
+    mask-image: linear-gradient(to bottom, transparent, black 70%);
+  }
+  .rail, .light { fill: none; vector-effect: non-scaling-stroke; }
+  .rail { stroke: #1657c2; stroke-opacity: 0.13; }
+  .light {
+    stroke: #d9a94f; stroke-width: 3; stroke-linecap: round; vector-effect: none;
+    stroke-dasharray: 5 105; stroke-dashoffset: 5; animation: run 9s linear infinite;
+  }
+  @keyframes run { to { stroke-dashoffset: -105; } }
+  @media (prefers-reduced-motion: reduce) { .light { animation: none; } }
+</style>
