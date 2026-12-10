@@ -29,7 +29,7 @@ const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.va
     <div class="container-page grid gap-6 md:grid-cols-3">
       {sorted.map((post) => (
         <a href={`/blog/${post.slug}/`} class="card overflow-hidden">
-          {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" decoding="async" class="h-48 w-full object-cover" />}
+          {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" decoding="async" class="aspect-video w-full object-cover" />}
           <div class="p-5">
             <h2 class="font-serif text-lg font-semibold leading-snug text-ink-950">{post.data.title}</h2>
             <p class="mt-2 line-clamp-2 text-sm text-ink-600">{post.data.description}</p>

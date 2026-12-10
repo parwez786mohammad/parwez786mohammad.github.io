@@ -60,3 +60,50 @@ body {
 ::selection {
   @apply bg-gold-400/40;
 }
+
+/* Clickable cards lift slightly, with a gold line along the top. */
+a.card {
+  background-image: linear-gradient(theme('colors.gold.500'), theme('colors.gold.500'));
+  background-repeat: no-repeat;
+  background-size: 0 3px;
+  transition: transform 0.25s, box-shadow 0.25s, background-size 0.35s;
+}
+a.card:hover {
+  transform: translateY(-4px);
+  background-size: 100% 3px;
+}
+
+/* Reading progress bar on blog posts (browsers with scroll timelines). */
+.read-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Soft fade between pages. */
+  @view-transition {
+    navigation: auto;
+  }
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: 55;
+      background: theme('colors.gold.500');
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.card:hover {
+    transform: none;
+  }
+}
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+}

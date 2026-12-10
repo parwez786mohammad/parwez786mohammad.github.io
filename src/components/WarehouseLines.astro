@@ -5,8 +5,9 @@
 const ends = [-900, -500, -150, 150, 420, 720, 1020, 1290, 1590, 1940, 2340];
 const lines = ends.map((x, i) => `M${470 + i * 50} 0L${x} 600`);
 const lights = [1, 4, 6, 9];
+const { dark = false } = Astro.props;
 ---
-<svg class="warehouse-lines" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+<svg class:list={['warehouse-lines', dark && 'dark']} viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
   {lines.map((d) => <path d={d} class="rail" />)}
   {[60, 150, 270, 420].map((y) => <path d={`M0 ${y}H1440`} class="rail" />)}
   {lights.map((n, i) => <path d={lines[n]} class="light" pathLength="100" style={`animation-delay:${-i * 2.3}s`} />)}
@@ -20,6 +21,7 @@ const lights = [1, 4, 6, 9];
   }
   .rail, .light { fill: none; vector-effect: non-scaling-stroke; }
   .rail { stroke: #1657c2; stroke-opacity: 0.13; }
+  .dark .rail { stroke: #8ecdff; stroke-opacity: 0.16; }
   .light {
     stroke: #d9a94f; stroke-width: 3; stroke-linecap: round; vector-effect: none;
     stroke-dasharray: 5 105; stroke-dashoffset: 5; animation: run 9s linear infinite;

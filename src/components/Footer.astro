@@ -1,4 +1,5 @@
 ---
+import FullSignature from './FullSignature.astro';
 import { navGroups } from '../lib/nav';
 
 const year = new Date().getFullYear();
@@ -33,10 +34,7 @@ const columns = [...navGroups.filter((g) => g.items.length > 1), {
   <div class="container-page py-14">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-semibold text-white">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white font-mono text-xs font-bold text-ink-950">MP</span>
-          Mohammad Parwez
-        </a>
+        <a href="/" class="inline-block h-36 [--sign-alt:#ffffff] [--sign:#f1d596]" aria-label="Mohammad Parwez, home"><FullSignature /></a>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
           PMP® Certified Project Manager and Warehouse &amp; Logistics Automation expert helping organizations
           across the UAE and Middle East modernize supply chains through digital transformation and AI.

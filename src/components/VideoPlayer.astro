@@ -1,0 +1,30 @@
+---
+// Click-to-play YouTube video. Shows our own thumbnail and only loads YouTube's player on click,
+// so pages load faster. Without JavaScript the link opens the video on YouTube.
+interface Props { id: string; title: string; image?: string }
+const { id, title, image } = Astro.props;
+---
+<a class="yt group relative block aspect-video w-full overflow-hidden bg-ink-950" href={`https://www.youtube.com/watch?v=${id}`} data-id={id} data-title={title} target="_blank" rel="noopener" aria-label={`Play video: ${title}`}>
+  <img src={image ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+  <span class="absolute inset-0 grid place-items-end p-3 bg-ink-950/0 transition-colors group-hover:bg-ink-950/20" aria-hidden="true">
+    <span class="grid h-12 w-12 place-items-center rounded-full bg-white/95 text-brand-700 shadow-lg"><svg viewBox="0 0 24 24" class="ml-1 h-6 w-6" fill="currentColor"><path d="M7 4v16l13-8z" /></svg></span>
+  </span>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.yt').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?rel=0&autoplay=1`;
+      f.title = a.dataset.title ?? '';
+      f.className = 'block aspect-video w-full';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+</script>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TestimonialMarquee from '../components/TestimonialMarquee.astro';
 import AuroraBackground from '../components/AuroraBackground.astro';
 import WarehouseLines from '../components/WarehouseLines.astro';
+import { headlineOutcome } from '../lib/projects';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../lib/blog';
 
@@ -65,7 +66,7 @@ const stats = [
     <div class="container-page grid grid-cols-2 gap-8 py-12 sm:grid-cols-4">
       {stats.map((s) => (
         <div>
-          <div class="font-serif text-3xl font-semibold text-gold-400 sm:text-4xl">{s.value}</div>
+          <div class="font-serif text-3xl font-semibold text-gold-400 sm:text-4xl" data-count>{s.value}</div>
           <div class="mt-1 text-sm text-white/60">{s.label}</div>
         </div>
       ))}
@@ -109,6 +110,7 @@ const stats = [
             <span class="eyebrow">{p.data.caseStudyType}</span>
             <h3 class="mt-3 font-serif text-xl font-semibold text-ink-950">{p.data.title}</h3>
             <p class="mt-2 flex-1 text-sm text-ink-600">{p.data.summary}</p>
+            {headlineOutcome(p.data.outcomes) && <p class="mt-4 border-t border-ink-950/8 pt-3 text-sm font-semibold text-brand-700">{headlineOutcome(p.data.outcomes)}</p>}
             <span class="mt-4 text-sm font-semibold text-brand-700">Read case study →</span>
           </a>
         ))}
@@ -130,7 +132,7 @@ const stats = [
       <div class="mt-10 grid gap-6 md:grid-cols-3">
         {posts.map((post) => (
           <a href={`/blog/${post.slug}/`} class="card overflow-hidden">
-            {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" decoding="async" class="h-44 w-full object-cover" />}
+            {post.data.heroImage && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" decoding="async" class="aspect-video w-full object-cover" />}
             <div class="p-5">
               <span class="eyebrow">{post.data.category}</span>
               <h3 class="mt-2 font-serif text-lg font-semibold leading-snug text-ink-950">{post.data.title}</h3>
@@ -155,8 +157,9 @@ const stats = [
   <!-- CTA -->
   <section class="py-20">
     <div class="container-page">
-      <div class="rounded-3xl bg-ink-950 px-8 py-14 text-center text-white sm:px-16">
-        <h2 class="font-serif text-3xl font-semibold sm:text-4xl">Let's talk about your next automation project</h2>
+      <div class="relative isolate overflow-hidden rounded-3xl bg-ink-950 px-8 py-14 text-center text-white sm:px-16">
+        <WarehouseLines dark />
+        <h2 class="font-serif text-3xl font-semibold sm:text-4xl">Let's talk about your next <span class="text-gold-400">automation project</span></h2>
         <p class="mx-auto mt-4 max-w-xl text-white/70">
           Warehouse automation, digital transformation, or just want to compare notes on AI in logistics —
           I'd love to hear from you.
@@ -166,3 +169,25 @@ const stats = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Count the stat numbers up once, when they scroll into view. The real values are in the HTML.
+  const els = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+  if (els[0] && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver((entries, io) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      for (const el of els) {
+        const text = el.textContent!.trim(), n = parseInt(text), suffix = text.replace(/^\d+/, '');
+        let start: number;
+        const tick = (t: number) => {
+          start ??= t;
+          const k = Math.min(1, (t - start) / 1200);
+          el.textContent = Math.round(n * (1 - (1 - k) ** 3)) + suffix;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.5 }).observe(els[0]);
+  }
+</script>

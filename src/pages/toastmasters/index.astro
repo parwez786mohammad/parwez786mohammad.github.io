@@ -1,4 +1,5 @@
 ---
+import VideoPlayer from '../../components/VideoPlayer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConstellationBackground from '../../components/ConstellationBackground.astro';
 import { getCollection } from 'astro:content';
@@ -27,6 +28,9 @@ const leadershipRoles = [
   { role: 'Evaluator', desc: 'Giving structured, constructive feedback to fellow speakers to help sharpen their delivery.' },
   { role: 'General Evaluator / Meeting Roles', desc: 'Overseeing meeting flow, timing, and overall quality as part of the leadership track.' },
 ];
+
+// Video thumbnails reuse the matching blog post's image.
+const heroes = Object.fromEntries((await getCollection('blog')).map((p) => [`/blog/${p.slug}/`, p.data.heroImage]));
 ---
 <BaseLayout title="Toastmasters Journey" description="Mohammad Parwez's Toastmasters journey through the Dynamic Leadership Path — Pathways progress, speeches, awards, and leadership roles.">
   <section class="relative overflow-hidden border-b border-ink-950/8 bg-brand-50/30 py-16">
@@ -34,7 +38,7 @@ const leadershipRoles = [
     <div class="container-page max-w-3xl">
       <a href="/projects/" class="text-sm font-medium text-brand-700">← Projects</a>
       <p class="eyebrow mt-4">Public Speaking &amp; Leadership</p>
-      <h1 class="mt-3 font-serif text-4xl font-semibold text-ink-950 sm:text-5xl">Toastmasters Journey</h1>
+      <h1 class="mt-3 font-serif text-4xl font-semibold text-ink-950 sm:text-5xl">Toastmasters <span class="text-brand-700">Journey</span></h1>
       <p class="mt-5 text-ink-700">
         My public speaking journey started at a company Toastmasters club during my time at ADP, and continues
         today as a member of <strong>DSO Toastmasters Club</strong>. It's where I practice the leadership skills
@@ -138,17 +142,7 @@ const leadershipRoles = [
             return (
               <div class="card overflow-hidden">
                 {ytId ? (
-                  <div class="aspect-video w-full">
-                    <iframe
-                      class="h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${ytId}?rel=0`}
-                      title={s.data.speechTitle ?? s.data.projectName}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    />
-                  </div>
+                  <VideoPlayer id={ytId} title={s.data.speechTitle ?? s.data.projectName} image={s.data.blogUrl ? heroes[s.data.blogUrl] : undefined} />
                 ) : upload ? (
                   <video controls preload="metadata" class="aspect-video w-full bg-ink-950 object-cover" src={s.data.videoUrl} />
                 ) : (
