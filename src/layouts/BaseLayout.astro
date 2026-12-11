@@ -28,6 +28,7 @@ const personSchema = {
   url: `${site}/`,
   image: `${site}/images/profile/Profile1.jpg`,
   jobTitle: 'Project Manager | Digital Transformation Consultant',
+  hasCredential: ['PMP®', 'PRINCE2®'].map((name) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name })),
   worksFor: {
     '@type': 'Organization',
     name: 'SPAN Trading L.L.C.',
